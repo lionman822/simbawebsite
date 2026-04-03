@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simba Qiang Zhuo - Wildlife Scholar & Nature Education Instructor Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans', sans-serif; background-color: #FAFAF9; color: #362820; }
+        
+        /* New Natural Color Palette replacing Black/Dark Gray */
+        .bg-earth-dark { background-color: #38220f; } /* Deep wood/earth instead of blackish-gray */
+        .text-earth-dark { color: #38220f; }
+        .bg-forest-dark { background-color: #1a2e22; } /* Deep jungle green for sections */
+        .bg-forest-light { background-color: #233f2f; } /* Slightly lighter green for cards inside dark sections */
+        .border-forest { border-color: #233f2f; }
+        
+        .text-earth-light { color: #E7E5E4; }
+        .accent-green { color: #166534; }
+        .bg-accent-green { background-color: #166534; }
+        .accent-gold { color: #B45309; }
+        .bg-accent-gold { background-color: #B45309; }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container { height: 280px; }
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 1rem;
+            height: 100%;
+            width: 2px;
+            background: #D6D3D1;
+        }
+        .timeline-dot {
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: #B45309;
+            position: absolute;
+            left: -0.45rem;
+            top: 1.5rem;
+            border: 2px solid #FAFAF9;
+            transition: transform 0.3s ease;
+        }
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.3);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(56, 34, 15, 0.08), 0 8px 10px -6px rgba(56, 34, 15, 0.08);
+        }
+
+        .model-node {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .model-node.active {
+            background-color: #166534;
+            color: white;
+            border-color: #166534;
+        }
+    </style>
+</head>
+<body class="antialiased leading-relaxed">
+
+    <!-- Chosen Palette: Warm Earth & Safari Greens. Background: Warm Neutral (#FAFAF9), Primary Dark: Deep Earth (#38220f) and Forest (#1a2e22), Accents: Forest Green (#166534) and Lion Gold (#B45309). -->
+    <!-- Application Structure Plan: The SPA is structured as an interactive academic portfolio designed for prospective learners and partners. It moves logically from an introductory vision (Hero), to biographical credibility (Timeline), to core teachings (Philosophy Cards), to applied methodology (Interactive Diagram), and finally to measurable impact (Data Dashboard). This flow allows users to understand WHO Simba is, WHAT he believes, HOW he acts, and WHY it matters, supporting the goal of sharing knowledge for a harmonious world. -->
+    <!-- Visualization & Content Choices: 
+         1. Timeline (Interactive HTML/CSS list) -> Shows life journey from Guizhou to Africa to Harvard. Goal: Build credibility. No SVG used.
+         2. Philosophy (HTML/CSS Cards) -> Presents quotes from "Simba's Aphorisms". Goal: Share core teachings. 
+         3. Conservation Model (Interactive Grid/Flex Diagram) -> JS-driven clicking reveals details of community conservation (Rangers, Research, etc.). Goal: Teach methodology. No SVG used.
+         4. Impact Dashboard (Chart.js Radar & Bar Charts) -> Visualizes academic vs field focus and community growth. Goal: Demonstrate real-world impact. Wrapped in strict .chart-container divs. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur shadow-sm border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-accent-gold text-white flex items-center justify-center font-bold text-xl">S</div>
+                    <span class="font-bold text-xl tracking-wider text-earth-dark">Simba's Nature Class</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-stone-600 hover:accent-gold transition font-medium">Instructor's Message</a>
+                    <a href="#journey" class="text-stone-600 hover:accent-gold transition font-medium">Journey</a>
+                    <a href="#philosophy" class="text-stone-600 hover:accent-gold transition font-medium">Philosophy</a>
+                    <a href="#model" class="text-stone-600 hover:accent-gold transition font-medium">Model</a>
+                    <a href="#impact" class="text-stone-600 hover:accent-gold transition font-medium">Impact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-earth-dark text-earth-light py-24 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-amber-700 via-[#38220f] to-[#1a1007]"></div>
+        <div class="max-w-4xl mx-auto relative z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-black mb-6 tracking-tight text-amber-50">Lion as a Totem, Ecology as a Mission</h1>
+            <p class="text-xl md:text-2xl mb-8 font-light text-amber-100/80">I am Simba (Qiang Zhuo), a wildlife conservation explorer and nature education instructor based in the Maasai Mara. Welcome to my classroom, where we explore the laws of coexistence to build a more beautiful and harmonious world.</p>
+            <div class="inline-flex flex-wrap justify-center gap-4 text-sm font-medium">
+                <span class="px-4 py-2 rounded-full border border-amber-800/50 bg-[#4a2e15]/50 text-amber-50">IUCN WCPA Member</span>
+                <span class="px-4 py-2 rounded-full border border-amber-800/50 bg-[#4a2e15]/50 text-amber-50">Founder, Mara Conservation Fund</span>
+                <span class="px-4 py-2 rounded-full border border-amber-800/50 bg-[#4a2e15]/50 text-amber-50">Harvard/Oxford Guest Speaker</span>
+            </div>
+            <div class="mt-8">
+                <a href="mailto:liondom66@gmail.com" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent-gold hover:bg-yellow-700 text-white font-bold transition duration-300 shadow-lg hover:shadow-xl">
+                    <span>✉️</span> liondom66@gmail.com
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-32">
+
+        <section id="about" class="scroll-mt-24">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-earth-dark mb-4 flex items-center gap-3">
+                    <span class="w-8 h-1 bg-accent-gold inline-block"></span> Instructor's Message
+                </h2>
+                <p class="text-lg text-stone-600 leading-relaxed border-l-4 border-amber-200 pl-4">
+                    This section introduces my core educational philosophy and personal background. As an instructor, I aim to transform my practical experience—living among predators in the African wilderness and establishing community conservancies—into systematic natural science and general education. My classes are not limited to theory; they are about survival and action, designed to inspire awe and exploration of life's epic narrative.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
+                <div class="md:col-span-1 flex justify-center">
+                    <div class="w-64 h-64 md:w-full md:h-80 rounded-2xl bg-stone-100 shadow-inner flex flex-col items-center justify-center text-stone-400 border-4 border-white shadow-lg overflow-hidden relative">
+                        <div class="text-6xl mb-2">🤠 🦁</div>
+                        <span class="font-bold text-lg tracking-widest text-stone-500 mt-2">SIMBA</span>
+                        <div class="absolute bottom-0 w-full h-1/3 bg-gradient-to-t from-[#e6dfd8] to-transparent flex items-end justify-center pb-4">
+                            <span class="text-xs font-bold text-stone-500 tracking-wider">GREEN GEAR • RED SHUKA</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-2 space-y-6 text-stone-700 text-lg">
+                    <p>I was born in the remote mountains of Guizhou, China, where my childhood gave me my first perception of nature. From graduating from Sichuan University's Foreign Languages Department and entering government service, to resolutely resigning in 2010 to go alone to Africa to save lions, my life trajectory is a journey across civilizations.</p>
+                    <p>Based in the Maasai Mara, Kenya, I have spent decades studying wildlife behavior and human-lion interactions. As the first Chinese person to establish an NGO deep in Africa, I am not only committed to rescuing endangered species but also empowering local communities, creating a conservancy model that allows pastoralists to sustainably benefit from nature.</p>
+                    <p>If you see a Chinese man wearing a safari cowboy hat, green outdoor gear, and a red Maasai shuka—that's me. <span class="font-medium text-earth-dark">Through this platform, I plan to inspire more people, especially the Chinese community worldwide, to contribute to wildlife conservation. Whether you are a researcher, advocate, or lifelong learner, I am eager to share my knowledge and explore how individuals can protect habitats in Africa and globally.</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" class="scroll-mt-24 bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-stone-100">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-earth-dark mb-4 flex items-center gap-3">
+                    <span class="w-8 h-1 bg-accent-green inline-block"></span> A Journey Across Civilizations
+                </h2>
+                <p class="text-lg text-stone-600 leading-relaxed border-l-4 border-amber-200 pl-4">
+                    This interactive timeline outlines my academic and practical journey, from the mountainous regions of Southwest China to the savannas of East Africa, and into top-tier North American universities. Click the timeline nodes to explore the shifts in my identity, capability accumulation, and deepening ecological understanding, which form the empirical foundation of my teachings.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="relative pl-6 timeline-container pb-8" id="timeline-buttons">
+                </div>
+                <div class="bg-stone-50 p-8 rounded-2xl border border-stone-200 flex flex-col justify-center h-full min-h-[300px]">
+                    <div id="timeline-content" class="transition-opacity duration-300">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="philosophy" class="scroll-mt-24">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-earth-dark mb-4 flex items-center gap-3">
+                    <span class="w-8 h-1 bg-accent-gold inline-block"></span> Wilderness Classroom: Natural Philosophy
+                </h2>
+                <p class="text-lg text-stone-600 leading-relaxed border-l-4 border-amber-200 pl-4">
+                    This section features excerpts from "Simba's Aphorisms," showcasing the core teaching philosophies I've distilled from my years in the Maasai Mara. These candid insights translate long-term field experience into profound reflections on coexistence and responsibility. I hope learners can use these thoughts to step outside the romantic illusions of human superiority and face real ecological challenges.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="philosophy-grid">
+            </div>
+        </section>
+
+        <section id="model" class="scroll-mt-24 bg-forest-dark text-stone-100 p-8 md:p-12 rounded-3xl">
+            <div class="mb-12 text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4 text-emerald-50">Community Conservancy Educational Model</h2>
+                <p class="text-emerald-100/70 text-lg">
+                    This module analyzes the "Ol Kinyei Conservancy Model" I established and practiced in the Maasai Mara. As an applied course, it demonstrates how to translate theory into practical operations. Click the functional nodes below to explore how we systematically resolve human-wildlife conflict, empower pastoralists, and protect habitats.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="w-full lg:w-1/2 flex flex-wrap justify-center gap-4" id="model-nodes-container">
+                </div>
+                <div class="w-full lg:w-1/2 bg-forest-light p-8 rounded-2xl border border-forest min-h-[250px] flex flex-col justify-center shadow-lg">
+                    <h3 id="model-detail-title" class="text-2xl font-bold text-white mb-4">Systematic Conservation</h3>
+                    <p id="model-detail-text" class="text-emerald-50/90 leading-relaxed text-lg">
+                        Click the functional modules on the left to view specific operational strategies and teaching points. True conservation is never isolated; it is a dynamic balance based on natural baselines and human survival needs.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="scroll-mt-24">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-earth-dark mb-4 flex items-center gap-3">
+                    <span class="w-8 h-1 bg-accent-green inline-block"></span> The Quantified Impact of Teaching & Action
+                </h2>
+                <p class="text-lg text-stone-600 leading-relaxed border-l-4 border-amber-200 pl-4">
+                    In this section, I translate qualitative conservation experiences into quantified educational metrics and project outcomes. The radar chart on the left illustrates my academic focus and skill distribution across different fields; the bar chart on the right shows the growth trend of our model's global outreach and local community engagement. Data is the touchstone of true knowledge.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-xl font-bold text-center mb-6 text-earth-dark">Instructor Core Skills & Teaching Focus</h3>
+                    <div class="chart-container">
+                        <canvas id="skillsRadarChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-stone-500 mt-4">Data Dimension: Evaluated based on years of frontline practice and academic lecture experience.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-xl font-bold text-center mb-6 text-earth-dark">Global Education & Community Growth (Simulated)</h3>
+                    <div class="chart-container">
+                        <canvas id="impactBarChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-stone-500 mt-4">Metrics: University Lectures & Empowered Local Pastoralist Families</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#16211A] text-emerald-100/60 py-12 border-t border-[#233f2f]">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-[#233f2f] flex items-center justify-center font-bold text-xl mx-auto mb-6 text-emerald-100/80">S</div>
+            <p class="mb-2 italic text-emerald-50/80">"The savanna does not reward ambiguity, nor does it accommodate humanity's romantic illusions of its own superiority."</p>
+            <p class="mt-6 mb-8 text-emerald-100/80">
+                Get in touch: <a href="mailto:liondom66@gmail.com" class="text-accent-gold hover:text-white transition underline underline-offset-4">liondom66@gmail.com</a>
+            </p>
+            <p class="text-sm mt-8 border-t border-[#233f2f] pt-8">© 2026 Simba's Nature Class - Interactive Academic Profile. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const timelineData = [
+            {
+                year: "1973 - 1996",
+                title: "Mountain Childhood & Public Service",
+                content: "Born in the remote mountains of Guizhou, spending my childhood immersed in nature. Enrolled in Sichuan University's Foreign Languages Dept. in 1992, building a foundation for cross-cultural communication. Entered the Chongqing Municipal Government after graduating in 1996, accumulating skills in macro-management and coordination within the system.",
+                color: "bg-amber-700"
+            },
+            {
+                year: "2010 - 2011",
+                title: "Journey to the Wild & Mission Awakening",
+                content: "In 2010, resolutely resigned from a stable civil servant position and traveled alone to Africa, determined to save lions. In 2011, founded the Mara Conservation Fund, becoming the first Chinese person to establish a grassroots NGO deep in Africa, dedicated to protecting lions and natural habitats in Kenya's Maasai Mara.",
+                color: "bg-accent-gold"
+            },
+            {
+                year: "2012 - 2013",
+                title: "Public Enlightenment & Media",
+                content: "Established a conservation base camp in the Ol Kinyei Conservancy, Maasai Mara. During this time, served as a conservation consultant and live commentator for CCTV's 'Great Animal Migration of East Africa', bringing the ecological crisis and natural beauty of Africa to hundreds of millions of Chinese viewers.",
+                color: "bg-accent-green"
+            },
+            {
+                year: "2012 - 2021",
+                title: "Global Lectures & Academic Outreach",
+                content: "Elevated frontline practical experience into academic theory. Invited to lecture at top global institutions such as Oxford University, Harvard University, and MIT, sharing the human-coexistence model based on natural baselines with scholars and youth worldwide, expanding the international map of nature education.",
+                color: "bg-[#38220f]"
+            }
+        ];
+
+        const timelineContainer = document.getElementById('timeline-buttons');
+        const timelineContent = document.getElementById('timeline-content');
+
+        function renderTimeline() {
+            timelineData.forEach((item, index) => {
+                const btn = document.createElement('div');
+                btn.className = `timeline-item relative py-4 cursor-pointer pl-6 ${index === 0 ? 'active' : 'opacity-60'}`;
+                btn.innerHTML = `
+                    <div class="timeline-dot ${item.color}"></div>
+                    <h3 class="text-xl font-bold text-earth-dark">${item.year}</h3>
+                    <p class="text-stone-600 font-medium">${item.title}</p>
+                `;
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.timeline-item').forEach(el => {
+                        el.classList.add('opacity-60');
+                        el.classList.remove('active');
+                    });
+                    btn.classList.remove('opacity-60');
+                    btn.classList.add('active');
+                    
+                    timelineContent.style.opacity = 0;
+                    setTimeout(() => {
+                        updateTimelineContent(item);
+                        timelineContent.style.opacity = 1;
+                    }, 200);
+                });
+                timelineContainer.appendChild(btn);
+            });
+            updateTimelineContent(timelineData[0]);
+        }
+
+        function updateTimelineContent(item) {
+            timelineContent.innerHTML = `
+                <span class="inline-block px-3 py-1 text-xs font-bold tracking-wider rounded-full ${item.color} text-white mb-4">${item.year}</span>
+                <h3 class="text-2xl font-bold text-earth-dark mb-4">${item.title}</h3>
+                <p class="text-lg text-stone-700 leading-relaxed">${item.content}</p>
+            `;
+        }
+
+        const philosophyData = [
+            {
+                title: "On Restraint",
+                quote: "Lions stop hunting when they are full, but humans often know no bounds.",
+                desc: "In ecology, natural laws possess the clarity of first principles. We must learn the limits of ecological carrying capacity from the behavior of apex predators and reflect on the endless expansion of human desires."
+            },
+            {
+                title: "On Challenges",
+                quote: "Habitat loss, trophic imbalance, and human-wildlife conflict are not abstract academic propositions, but realistic challenges concerning human survival.",
+                desc: "The meaning of education lies in transforming distant crises into present awareness. The risk of Earth system collapse is concrete; we must face it through science, empathy, and collective action."
+            },
+            {
+                title: "On Natural Law",
+                quote: "The savanna does not reward ambiguity, nor does it accommodate humanity's romantic illusions of its own superiority.",
+                desc: "Abandoning anthropocentrism is the first lesson of the nature classroom. Nature operates on precise, sometimes cruel laws; true harmony is built upon respecting and adapting to these objective rules."
+            },
+            {
+                title: "On The Future",
+                quote: "With knowledge, empathy, and collective action, individuals and communities can still reshape the ecological future.",
+                desc: "As an educator, I firmly believe in the power of empowerment. When we transform field experience into a body of knowledge and pass it on to communities and the next generation, we hold the key to reversing the ecological crisis."
+            }
+        ];
+
+        const philosophyGrid = document.getElementById('philosophy-grid');
+        philosophyData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = "bg-white p-8 rounded-2xl border border-stone-200 card-hover";
+            card.innerHTML = `
+                <h3 class="text-sm font-bold text-accent-gold tracking-widest mb-4 uppercase">${item.title}</h3>
+                <blockquote class="text-xl font-bold text-earth-dark mb-4 leading-snug">"${item.quote}"</blockquote>
+                <p class="text-stone-600">${item.desc}</p>
+            `;
+            philosophyGrid.appendChild(card);
+        });
+
+        const modelData = [
+            { id: 'patrol', title: 'Ranger Management', desc: 'Establishing a localized ranger team is the first line of defense. Through professional training, equipment support, and discipline, we transform pastoralists into an armed anti-poaching vanguard, shifting their identity from "hunters" to "protectors."' },
+            { id: 'anti_poaching', title: 'Anti-Poaching Operations', desc: 'Combining intelligence networks, night patrols, and modern monitoring technology to strongly combat the illegal wildlife trade. Protecting apex predators maintains the dynamic balance of the entire food chain.' },
+            { id: 'conflict', title: 'Human-Wildlife Conflict', desc: 'Setting up buffer zones, promoting lion-proof fences (Bomas), and establishing rapid-response compensation mechanisms. Alleviating the tension caused by lions preying on livestock fundamentally eliminates the motive for pastoralists to poison wildlife.' },
+            { id: 'research', title: 'Wildlife Research', desc: 'Based on long-term data tracking of population numbers, migration routes, and ethology. This provides precise scientific backing for conservation strategies and is the core academic content I share at major universities.' },
+            { id: 'community', title: 'Community Empowerment', desc: 'The core of the conservancy model is "sustainable benefit." Through eco-tourism dividends, handicraft support, and educational/medical donations, wildlife becomes a visible, long-term asset for the community, achieving an eco-economic win-win.' }
+        ];
+
+        const modelContainer = document.getElementById('model-nodes-container');
+        const detailTitle = document.getElementById('model-detail-title');
+        const detailText = document.getElementById('model-detail-text');
+
+        modelData.forEach((node, index) => {
+            const el = document.createElement('div');
+            el.className = `model-node px-6 py-3 border-2 border-[#314A3B] rounded-full text-emerald-100/80 font-medium ${index === 0 ? 'active' : ''}`;
+            el.innerText = node.title;
+            el.addEventListener('click', () => {
+                document.querySelectorAll('.model-node').forEach(n => n.classList.remove('active'));
+                el.classList.add('active');
+                
+                detailTitle.style.opacity = 0;
+                detailText.style.opacity = 0;
+                setTimeout(() => {
+                    detailTitle.innerText = node.title;
+                    detailText.innerText = node.desc;
+                    detailTitle.style.opacity = 1;
+                    detailText.style.opacity = 1;
+                }, 200);
+            });
+            modelContainer.appendChild(el);
+        });
+
+        if(modelData.length > 0){
+             detailTitle.innerText = modelData[0].title;
+             detailText.innerText = modelData[0].desc;
+        }
+
+        Chart.defaults.font.family = "'Noto Sans', sans-serif";
+        Chart.defaults.color = '#78716C';
+
+        const radarCtx = document.getElementById('skillsRadarChart').getContext('2d');
+        new Chart(radarCtx, {
+            type: 'polarArea',
+            data: {
+                labels: ['Frontline Anti-Poaching', 'Community Eco-Economics', 'Human-Lion Ethology', 'Transnational NGO Mgt.', 'Public Nature Education'],
+                datasets: [{
+                    label: 'Skill & Effort Distribution',
+                    data: [85, 90, 80, 75, 95],
+                    backgroundColor: [
+                        'rgba(22, 101, 52, 0.7)',
+                        'rgba(180, 83, 9, 0.7)',
+                        'rgba(87, 107, 95, 0.7)',
+                        'rgba(138, 122, 107, 0.7)',
+                        'rgba(56, 34, 15, 0.7)'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        ticks: { display: false },
+                        grid: { color: 'rgba(56, 34, 15, 0.05)' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.raw + ' Index';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const barCtx = document.getElementById('impactBarChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2012', '2014', '2016', '2018', '2020', '2022+'],
+                datasets: [
+                    {
+                        label: 'Global University Lectures',
+                        data: [2, 5, 12, 18, 25, 30],
+                        backgroundColor: '#166534',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Beneficiary Maasai Families',
+                        data: [50, 150, 300, 450, 600, 800],
+                        backgroundColor: '#B45309',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(56, 34, 15, 0.05)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        renderTimeline();
+    </script>
+</body>
+</html>
